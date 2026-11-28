@@ -119,6 +119,13 @@ def cover_sheet():
                 s.line(x1, y1, x2, y2, w, c)
     for sm in seams:
         s.poly([T(p) for p in sm], stroke='#c9d0d6', sw=0.12, close=False)
+    # side windows W2 on right slope
+    wz = [W2_Z[0] + (W2_Z[1] - W2_Z[0]) * i / 10 for i in range(11)]
+    for y0, y1 in W2_BAYS:
+        pts = [(W - xo_at(z), y0, z) for z in wz] + [(W - xo_at(z), y1, z) for z in reversed(wz)]
+        s.poly([T(p) for p in pts], fill='#9fbfd3', stroke='#1d1d1d', sw=0.35)
+        a, b = T((W - xo_at(1100), y0 + 80, 1100)); c, d = T((W - xo_at(1900), y0 + 300, 1900))
+        s.line(a, b, c, d, 0.25, '#eef5f9')
     # silhouette edge of roof
     s.poly([T((a[0], L, a[1])) for a, _ in roof], stroke='#3a434c', sw=0.2, close=False)
     # front ring (white lattice arch)
@@ -151,7 +158,8 @@ def cover_sheet():
         s.text(tx + (0.8 if tx > x else -0.8), ty + 0.6, txt, 1.75, 600, 'start' if tx > x else 'end', '#222')
     call((xi_at(3000), 0, 3000), 64, 112, 'porch: glazing recessed 1165 under the shell')
     call((2000, PORCH, 3300), 112, 72, 'high vents V2 (stack ventilation)')
-    call((4800, 4000, 2300), 250, 150, 'standing seam over ventilated cavity')
+    call((4800, 5200, 2300), 250, 150, 'standing seam over ventilated cavity')
+    call((W - xo_at(1500), 3236, 1500), 228, 190, 'side windows W2 over the daybed')
 
     # ---- right column ----
     x = 300
@@ -180,7 +188,9 @@ def cover_sheet():
              ('AC.', 'Indoor unit on loft upstand, throws along ridge;', 'outdoor unit on a ground pad, serviceable.'),
              ('Furniture.', 'Bed faces the lake; daybed = 2nd bed; seats', 'at the glazing; dining for two.'),
              ('Kitchen.', 'W1 widened 900 → 1200 for cross-ventilation;', 'counter 2150, sink on the bath wet wall.'),
-             ('Roof build-up.', '25 ventilated batten cavity + vented ridge +', 'reflective foil, for Nagpur summer heat.')]
+             ('Roof build-up.', '25 ventilated batten cavity + vented ridge +', 'reflective foil, for Nagpur summer heat.'),
+             ('Side windows.', '3 windows W2 in the right-side shell over the', 'daybed: light, side view, cross-ventilation.'),
+             ('TV.', '43" TV on a lift in a cabinet at the bed foot;', 'hidden when down, so the lake view stays clear.')]
     y += 8
     for i, (h, a, b) in enumerate(items, 1):
         delta(s, x + 1.8, y - 0.6, i, 3.2)

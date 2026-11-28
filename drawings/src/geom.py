@@ -230,3 +230,7 @@ def frame_tb(s, drawing, scale, sheet):
         else:
             s.text(x0 + 26, yy + 4.2, val, 2.15 if wt == 800 else 1.85, wt)
         yy += 6.5
+
+# side windows W2: 3 bays on the right side, over the daybed (frames @ 582.5)
+W2_BAYS = [(2330 + 65, 2912.5 - 65), (2912.5 + 65, 3495 - 65), (3495 + 65, 4077.5 - 65)]
+W2_Z = (900.0, 2100.0)

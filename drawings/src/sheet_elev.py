@@ -94,7 +94,7 @@ def rear_elev(s, ox, fy):
     s.text(xp + 1, fy - 2700 / S, 'AC pipe in duct, enters at loft', 1.2, 400, 'start', '#e6e6e6')
 
 
-def side_elev(s, ox, fy, mirror):
+def side_elev(s, ox, fy, mirror, windows=False):
     """mirror=False: front at left (right side elevation)."""
     def X(Y):
         return ox + ((L - Y) if mirror else Y) / S
@@ -116,6 +116,16 @@ def side_elev(s, ox, fy, mirror):
     # front ring depth hint: porch line (hidden) dashed
     xg = X(PORCH)
     s.line(xg, fy - 4877 / S + 1, xg, fy, 0.15, '#c8d0d6', dash='1 0.8')
+    if windows:
+        for i, (y0, y1) in enumerate(W2_BAYS):
+            xa, xb = X(y0), X(y1)
+            za, zb = fy - W2_Z[1] / S, fy - W2_Z[0] / S
+            s.rect(xa, za, xb - xa, zb - za, fill='#c9e1ee', stroke=INK, sw=0.4)
+            s.line(xa + 1, zb - 3, xa + 5, za + 3, 0.2, '#fff')
+            if i == 1:
+                s.poly([(xa, zb), ((xa + xb) / 2, za), (xb, zb)], stroke='#333', sw=0.12, close=False, extra='stroke-dasharray="0.8 0.5"')
+        tag(s, X(3236), fy - 2600 / S, 'W2')
+        delta(s, X(4400), fy - 1500 / S, 9)
     # ODU beyond rear
     xa, xb = X(7140), X(7440)
     s.rect(min(xa, xb), fy - 300 / S, abs(xb - xa), 600 / S, fill='#f2f2f2', stroke='#333', sw=0.2)
@@ -131,7 +141,7 @@ def elev_sheet():
     oxL, oxR = 46.0, 198.0
     ground(s, 24, 345, fy1 + 9)
     side_elev(s, oxL, fy1, True)     # left side: front at right
-    side_elev(s, oxR, fy1, False)    # right side: front at left
+    side_elev(s, oxR, fy1, False, True)    # right side: front at left, W2 windows
     person(s, oxL + 4500 / S, fy1, 35)
     for lv, lab in ((4877, '+4.877'), (0, '+/-0.000 FFL'), (-450, '-0.450 GL')):
         level(s, 14, fy1 - lv / S, lab, 18)
@@ -180,5 +190,6 @@ def elev_sheet():
     lines(s, x, y + 8, ['Human figure 1.75 m for scale.', 'Deck, jetty & landscape by others.',
                         'Colours to be confirmed by client', 'on physical samples.',
                         'Side elevations: dashed line marks', 'the glazing set back behind the', 'porch hood.',
-                        'AC outdoor unit at ground level on', 'a pad behind the rear gable.'], 1.6, 2.35)
+                        'AC outdoor unit at ground level on', 'a pad behind the rear gable.',
+                        'Side windows W2 on the right side', 'only; left side stays solid.'], 1.6, 2.35)
     return s.render()

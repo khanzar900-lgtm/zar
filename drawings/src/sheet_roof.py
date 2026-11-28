@@ -27,6 +27,9 @@ def roof_sheet():
         y = k * L / 14
         a, b = P(0, y); c, _ = P(W, y)
         s.line(a, b, c, b, 0.15, '#c9d0d6')
+    for y0, y1 in W2_BAYS:
+        R_(s, W - xo_at(W2_Z[1]), y0, W - xo_at(W2_Z[0]), y1, fill='#c9e1ee', stroke=INK, sw=0.25)
+    a, b = P(W - 200, 3236); s.text(a, b - 0.6, 'W2', 1.5, 800, 'end', '#fff')
     # ridge vent
     R_(s, HC - 60, 0, HC + 60, L, fill='#3f4852')
     a, b = P(HC, 0); _, d = P(HC, L)
@@ -86,6 +89,7 @@ def roof_sheet():
         ['D1', '2-leaf sliding glass door', '1640 × 2400', '0', 'Black PC alu / 6-12-6 DGU tough.', '1', 'Main entry, lockable, insect screen'],
         ['D2*', 'Hinged flush door, inward', '750 × 2100', '0', 'WPC frame + WPC shutter', '1', 'Bath; parks on side wall, clear of WC'],
         ['W1*', 'Sliding window', '1200 × 900', '1050', 'Black PC alu / 5 mm tough.', '1', 'Kitchen, insect mesh (was 900 wide)'],
+        ['W2*', 'Side windows set in shell', '450 × 1250 dev.', '900', 'Black PC alu / 6-12-6 DGU', '3', 'Right side, over daybed; middle top-hung'],
         ['V1', 'Louvre ventilator', '500 × 300', '1950', 'Alu / frosted glass', '1', 'Bath, + 150 exhaust fan'],
         ['V2*', 'Top-hung vent panes in FG', '2 × 820 × 600', '3300', 'Black PC alu / 6-12-6 DGU', '2', 'Chain winder; hot-air outlet, front'],
         ['V3*', 'Fixed louvre, bird mesh', '600 × 400', '3600', 'Alu, black', '1', 'Loft, rear apex; hot-air outlet'],
@@ -106,6 +110,7 @@ def roof_sheet():
         ['Kitchen counter*', '2150 × 600, quartz/granite top on WPC base units; SS sink next to bath wet wall, 2-burner hob, UC fridge'],
         ['Bath*', 'Wall-hung WC + concealed cistern on rear gable; wall-hung basin on front partition; 1000×1000 shower, glass screen'],
         ['Furniture*', 'Queen bed with drawers; daybed 800 × 1900 (2nd bed); 2 lounge chairs; 700 dia table + 2 chairs'],
+        ['TV*', '43" TV on motorised lift in 1200 × 350 × 750 cabinet at bed foot; power + HDMI point in floor below'],
         ['Loft access*', 'Hook-on aluminium ladder, 450 wide, stored on bath side wall; loft guard rail 900 high'],
         ['AC*', '1.5 TR split: indoor unit on loft upstand at +2.50 facing glazing; outdoor unit on ground pad at rear'],
         ['Electrical', 'Concealed wiring in LGSF service holes; external chik-blind rail at +2.40 in porch']])

@@ -76,6 +76,13 @@ def sect_sheet():
     # shell cut
     d = 'M' + ' L'.join(f'{x:.3f},{y:.3f}' for x, y in [p(*q) for q in op]) + ' Z M' + ' L'.join(f'{x:.3f},{y:.3f}' for x, y in [p(*q) for q in reversed(ip)]) + ' Z'
     s.path(d, fill=INK, extra='fill-rule="evenodd"')
+    # W2 side window cut in right shell (Y=3800 is inside bay 3560-4012)
+    wz = [W2_Z[0] + (W2_Z[1] - W2_Z[0]) * i / 12 for i in range(13)]
+    wp = [p(W - xo_at(z), z) for z in wz] + [p(W - xi_at(z), z) for z in reversed(wz)]
+    s.poly(wp, fill='#c9e1ee', stroke='#fff', sw=0.25)
+    s.poly([p(W - (xo_at(z) + xi_at(z)) / 2, z) for z in wz], stroke='#4a90b8', sw=0.35, close=False)
+    tag(s, *p(W + 700, 1500), 'W2')
+    delta(s, *p(W + 700, 2150), 9, 3.6)
     # vented cavity line inside shell (white hairline)
     cp = profile(R - 40, 90)
     s.poly([p(*q) for q in cp], stroke='#fff', sw=0.12, close=False, extra='stroke-dasharray="0.6 0.5"')
@@ -102,7 +109,7 @@ def sect_sheet():
     zc = 1500; call(xi_at(zc) + 5, zc, 100, ['12 pine / ply wood lining, clear PU'])
     call(130, -200, 205, ['RCC plinth beam 450 x 450'])
     s.circle(*p(xo_at(4600), 4600), 0.5, fill=LIME, stroke=INK, sw=0.1)
-    ttl(s, 20, 252, 1, 'SECTION X-X  (looking to rear)', 'Scale 1:40  |  cut 3.50 m from front of shell')
+    ttl(s, 20, 252, 1, 'SECTION X-X  (looking to rear)', 'Scale 1:40  |  cut 3.80 m from front of shell')
     delta(s, *p(3075, 2000), 4, 3.6)
     delta(s, *p(3850, 2950), 5, 3.6)
     delta(s, *p(2743, 4250), 2, 3.6)
@@ -126,6 +133,11 @@ def sect_sheet():
     s.rect(*q(2840, 550), 2000 / S2, 550 / S2, fill='#fff', stroke='#555', sw=0.15)
     s.rect(*q(4790, 1100), 50 / S2, 1100 / S2, fill='#e8e2d6', stroke='#555', sw=0.15)
     s.text(*q(3800, 250), 'bed beyond', 1.3, 400, 'middle', '#777')
+    # TV lift cabinet beyond (TV shown raised, dashed)
+    s.rect(*q(2470, 750), 340 / S2, 750 / S2, fill='#fff', stroke='#555', sw=0.15)
+    s.rect(*q(2600, 1400), 60 / S2, 650 / S2, fill='none', stroke='#555', sw=0.15, extra='stroke-dasharray="0.8 0.5"')
+    s.text(*q(2640, 1550), 'TV (raised)', 1.3, 500, 'middle', '#555')
+    delta(s, *q(2640, 2000), 10, 3.6)
     # lounge chair beyond
     s.rect(*q(1650, 420), 650 / S2, 420 / S2, fill='#fff', stroke='#555', sw=0.15)
     s.rect(*q(2170, 850), 130 / S2, 850 / S2, fill='#fff', stroke='#555', sw=0.15)

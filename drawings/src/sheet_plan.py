@@ -51,6 +51,9 @@ def plan_sheet():
     # cut shell
     R_(s, 128, 0, 456, 6990, fill=INK)
     R_(s, 5030, 0, 5358, 6990, fill=INK)
+    for y0, y1 in W2_BAYS:
+        R_(s, 5030, y0, 5358, y1, fill='#fff', stroke=INK, sw=0.15)
+        L_(s, 5194, y0, 5194, y1, w=0.35, c='#4a90b8')
     # rear gable with W1 opening (3100-4300)
     R_(s, 456, REAR_IN, 3100, 6990, fill=INK)
     R_(s, 4300, REAR_IN, 5030, 6990, fill=INK)
@@ -102,6 +105,10 @@ def plan_sheet():
     L_(s, 470, 4150, 1970, 3650, w=0.12, c='#777')
     L_(s, 520, 2900, 520, 4100, w=0.12, c='#999', dash='0.8 0.6')
     L_(s, 1920, 2900, 1920, 4100, w=0.12, c='#999', dash='0.8 0.6')
+    # TV lift cabinet at bed foot
+    R_(s, 620, 2470, 1820, 2810, fill='#fff', stroke='#333', sw=0.18)
+    L_(s, 720, 2640, 1720, 2640, w=0.5, c='#333')
+    a, b = P(1220, 2560); s.text(a, b, 'TV lift cabinet', 1.3, 600, 'middle', '#333')
     # daybed under low side
     R_(s, 4250, 2300, 5030, 4200, **fs)
     for y0 in (2300, 2933, 3566):
@@ -187,14 +194,14 @@ def plan_sheet():
 
     # tags
     for X, Y, t in ((2743, 1550, 'D1'), (850, 1450, 'FG'), (4700, 1450, 'FG'), (2350, 4640, 'D2'),
-                    (1350, 7420, 'V1'), (3700, 7420, 'W1'), (2743, 7420, 'V3'), (4850, 450, 'V2')):
+                    (1350, 7420, 'V1'), (3700, 7420, 'W1'), (4650, 2185, 'W2'), (2743, 7420, 'V3'), (4850, 450, 'V2')):
         x, y = P(X, Y)
         tag(s, x, y, t)
     x, y = P(2743, 7420); s.text(x, y - 2.4, 'high', 1.2, 400, 'middle', '#666')
     x, y = P(4850, 450); s.text(x, y + 3.2, 'high, in FG', 1.2, 400, 'middle', '#666')
     # revision deltas
     for X, Y, n in ((300, 520, 1), (2400, 7420, 2), (300, 5650, 3), (3075, 4000, 4), (4500, 4550, 5),
-                    (1220, 3900, 6), (4300, 7420, 7)):
+                    (1220, 3900, 6), (4300, 7420, 7), (4380, 2185, 9), (2000, 2640, 10)):
         x, y = P(X, Y)
         delta(s, x, y, n)
 
@@ -213,7 +220,7 @@ def plan_sheet():
     s.text(OX + 2, yb + 23.5, 'ENTRY FROM DECK / LAKE SIDE', 1.8, 700)
 
     # section markers
-    yX = P(0, 3500)[1]
+    yX = P(0, 3800)[1]
     s.line(OX - 10, yX, OX + 5586 / S + 22, yX, 0.15, '#333', dash='3 1 0.6 1')
     for xm in (OX - 13, OX + 5586 / S + 25):
         s.circle(xm, yX, 2.6, fill='#fff', stroke=INK, sw=0.25)
@@ -277,5 +284,7 @@ def plan_sheet():
                             '5  AC indoor unit on loft upstand; outdoor unit at',
                             '    ground level on a pad (was high on the gable).',
                             '6  Bed faces the lake; daybed = 2nd bed.',
-                            '7  W1 widened to 1200 for cross-ventilation.'], 1.7, 2.45)
+                            '7  W1 widened to 1200 for cross-ventilation.',
+                            '9  Side windows W2 (3 nos) in the shell over the daybed.',
+                            '10 TV lift cabinet at the bed foot; keeps lake view.'], 1.7, 2.45)
     return s.render()
