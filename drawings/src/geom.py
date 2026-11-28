@@ -198,8 +198,8 @@ def table(s, x, y, cols, header, rows, rh=3.4, size=1.6):
 
 def frame_tb(s, drawing, scale, sheet):
     s.rect(10, 7, 400, 283, stroke=INK, sw=0.35)
-    x0, y0, w = 302.0, 222.0, 108.0
-    s.rect(x0, y0, w, 68, fill='#fff', stroke=INK, sw=0.35)
+    x0, y0, w = 302.0, 235.0, 108.0
+    s.rect(x0, y0, w, 55, fill='#fff', stroke=INK, sw=0.35)
     s.rect(x0, y0, w, 16, fill=INK)
     # logo
     q = 3.0
@@ -216,17 +216,14 @@ def frame_tb(s, drawing, scale, sheet):
     s.text(x0 + w - 2, y0 + 12, 'buildvick.com  |  zain@westruct.in', 1.5, 500, 'end', LIME)
     rows = [('PROJECT', 'THE ARC  |  LGSF Arch Cabin (A-frame hybrid)', 600),
             ('CLIENT', '', 400), ('DRAWING', drawing, 800), ('SCALE', scale, 400),
-            ('SHEET', sheet, 400), ('REVISION', 'R1  —  design revision', 700),
-            ('PREPARED BY', 'Westruct Constructiontech Pvt. Ltd', 400), ('DATE', '28-11-2026', 400)]
+            ('SHEET', sheet, 400),
+            ('PREPARED BY', 'Westruct Constructiontech Pvt. Ltd', 400)]
     yy = y0 + 16
     for lab, val, wt in rows:
         s.line(x0, yy, x0 + w, yy, 0.13, '#999')
         s.text(x0 + 2, yy + 4.1, lab, 1.4, 500, 'start', '#666')
         if lab == 'CLIENT':
             s.line(x0 + 26, yy + 4.3, x0 + 62, yy + 4.3, 0.13, '#333')
-        elif lab == 'REVISION':
-            delta(s, x0 + 28, yy + 3.2, 'R1', 3.6)
-            s.text(x0 + 31.5, yy + 4.2, 'Design revision R1 — supersedes issue of 28-11-2026', 1.75, 600, 'start', ACC)
         else:
             s.text(x0 + 26, yy + 4.2, val, 2.15 if wt == 800 else 1.85, wt)
         yy += 6.5
